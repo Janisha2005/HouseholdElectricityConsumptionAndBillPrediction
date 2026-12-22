@@ -1,10 +1,13 @@
-import streamlit as st
-import pandas as pd
-import numpy as np
-from sklearn.tree import DecisionTreeRegressor
-import joblib
+from pathlib import Path
 
-model = joblib.load("rfmodel.pkl")  
+import joblib
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "rfmodel.pkl"
+
 
 def calculate_bill(kwh):
     bill = 0
@@ -24,6 +27,20 @@ st.set_page_config(
     page_title="Electricity Predictor",
     layout="wide"
 )
+
+@st.cache_resource
+def load_model():
+    return joblib.load(MODEL_PATH)
+
+if not MODEL_PATH.is_file():
+    st.error("The trained model file rfmodel.pkl is missing from the project directory.")
+    st.stop()
+
+try:
+    model = load_model()
+except Exception:
+    st.error("The trained model could not be loaded. Check the artifact and scikit-learn version.")
+    st.stop()
 
 st.markdown("""
 <style>
@@ -89,12 +106,21 @@ input_df = pd.DataFrame([{
 }])
 
 if st.button("Predict Consumption & Bill"):
-    predicted_kwh = model.predict(input_df)[0]
-    predicted_bill = calculate_bill(predicted_kwh)
+    try:
+        predicted_kwh = float(np.asarray(model.predict(input_df)).reshape(-1)[0])
+        if not np.isfinite(predicted_kwh):
+            st.error("The model returned an invalid consumption estimate.")
+        elif predicted_kwh < 0:
+            st.error("The model returned a negative consumption estimate. A bill cannot be calculated.")
+        else:
+            predicted_bill = calculate_bill(predicted_kwh)
 
-    st.subheader("Predicted Electricity Consumption")
-    st.metric("Monthly Consumption (kWh)", f"{predicted_kwh:.2f}")
+            st.subheader("Predicted Electricity Consumption")
+            st.metric("Monthly Consumption (kWh)", f"{predicted_kwh:.2f}")
 
-    st.subheader("Predicted Electricity Bill")
-    st.metric("Monthly Bill (₹)", f"{predicted_bill:.2f}")
+            st.subheader("Predicted Electricity Bill")
+            st.metric("Monthly Bill (₹)", f"{predicted_bill:.2f}")
+            st.caption("The bill uses illustrative project rates, not an official utility tariff.")
+    except Exception:
+        st.error("Prediction failed. Check the model artifact and expected input feature schema.")
 
