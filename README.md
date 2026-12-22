@@ -1,5 +1,13 @@
 # Household Electricity Consumption and Bill Prediction
 
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Random_Forest-Regression-228B22?style=flat-square" alt="Random Forest Regression">
+  <img src="https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="Scikit-learn">
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
+</p>
+
+
 A Streamlit application that estimates household electricity consumption from monthly electrical measurements and calculates an illustrative bill using a project-defined slab function.
 
 ## Problem statement
