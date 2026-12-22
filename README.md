@@ -1,73 +1,57 @@
-# ⚡ Household Electricity Consumption & Bill Prediction
+# Household Electricity Consumption and Bill Prediction
 
-An **end-to-end Machine Learning web application** that predicts **monthly household electricity consumption (kWh)** and estimates the **electricity bill (₹)** using historical power usage data.
+A Streamlit application that predicts household electricity consumption from monthly electrical measurements and estimates a bill using a project-defined slab calculation.
 
-This project focuses on **model performance, real-world relevance, and deployable UI design**.
+## Problem
 
----
+Households can use historical electricity measurements to understand consumption patterns and estimate potential monthly usage costs. This project demonstrates a regression-based prediction workflow with an interactive interface.
 
-## 🚀 Project Overview
+## Application Inputs
 
-Electricity consumption forecasting helps households and utilities:
-- Understand usage patterns  
-- Control energy costs  
-- Improve demand planning  
+The current Streamlit interface accepts:
 
-This application uses a **Random Forest Regressor** to accurately predict energy usage and converts it into a **monthly electricity bill estimate**, delivered through an interactive **Streamlit web app**.
+- Global intensity
+- Voltage
+- Global reactive power
+- Sub-metering 1, 2, and 3
+- Month
+- Year
 
----
+The application loads a trained model from `rfmodel.pkl`, predicts monthly consumption in kWh, and passes that prediction to a bill-calculation function.
 
-## 🧠 Machine Learning Model
+## Bill Estimate
 
-- **Algorithm:** Random Forest Regressor  
-- **Why Random Forest?**
-  - Captures non-linear relationships
-  - Reduces overfitting compared to single decision trees
-  - Provides stable and reliable predictions
+The current code uses the following illustrative slab rates: first 100 units at ₹5, next 100 at ₹6, next 300 at ₹7, and remaining units at ₹8. These hard-coded values are part of the project implementation; they should not be treated as current official utility tariffs.
 
-### 📊 Model Performance
+## Model Evaluation
 
-| Metric | Train | Test |
-|------|------|------|
-| MAE | 35.75 | 31.25 |
-| RMSE | 54.63 | 37.91 |
-| R² | 0.95 | 0.94 |
+The existing project notes report the following test metrics:
 
-✔ Strong generalization  
-✔ Minimal overfitting  
-✔ High predictive accuracy  
+| Metric | Test value |
+|---|---:|
+| MAE | 31.25 |
+| RMSE | 37.91 |
+| R² | 0.94 |
 
----
+These values are reproduced from the project's existing evaluation notes and should be checked against the final evaluation notebook before being used in a formal report.
 
-## 📂 Dataset
+## Technology
 
-- **Source:** Household Power Consumption Dataset (Kaggle)  
-- **Granularity:** Monthly aggregated data  
-- **Key Features:**
-  - Global Active Power  
-  - Global Reactive Power  
-  - Voltage  
-  - Global Intensity  
-  - Sub-metering (Kitchen, Laundry, Heating)
+Python, Pandas, NumPy, Scikit-learn, Joblib, Streamlit.
 
----
+## Run Locally
 
-## 🛠 Tech Stack
+1. Clone the repository.
+2. Install the dependencies listed in `requirements.txt`.
+3. Ensure `rfmodel.pkl` is present in the project directory.
+4. Run `streamlit run app.py`.
 
-- **Language:** Python  
-- **Data Processing:** Pandas, NumPy  
-- **Machine Learning:** Scikit-learn  
-- **Model Persistence:** Joblib  
-- **Web Framework:** Streamlit  
-- **UI Styling:** Custom CSS (glass-morphism, blurred sidebar)
+## Limitations
 
----
+- Predictions depend on the training data and the exact feature schema used to train `rfmodel.pkl`.
+- The bill calculation uses fixed example rates and does not account for current tariff rules, taxes, subsidies, or customer-specific billing categories.
+- This is an educational prototype, not a utility billing system.
 
-## ✨ Application Features
+## Author
 
-- Interactive sidebar inputs  
-- Real-time prediction of:
-  - Monthly electricity consumption (kWh)
-  - Estimated electricity bill (₹)  
-- Premium dark UI with **blurred transparent sidebar**  
-- Clean, intuitive, and deployment-ready interface  
+Janisha S · [GitHub](https://github.com/Janisha2005) · [LinkedIn](https://www.linkedin.com/in/s-janisha) · [Portfolio](https://janisha2005.github.io/Janisha-S-Portfolio/)
